@@ -254,7 +254,7 @@ Submit answers or cancel a pending session.
 │  │  _pending: Dict[context_id → PendingSession]             ││
 │  │  - create_session()  - submit_answer()                   ││
 │  │  - get_pending()     - cancel_session()                  ││
-│  │  - cleanup_old_sessions() (10min TTL)                    ││
+│  │  - cleanup_old_sessions() (own timeout + 60s grace)      ││
 │  └──────────┬──────────────────────────────▲────────────────┘│
 │             │                              │                  │
 │             │ API                          │ event.set()      │
@@ -287,7 +287,7 @@ Submit answers or cancel a pending session.
 ### State Management
 
 - **In-Memory**: Sessions are stored in a Python dictionary, keyed by `context_id`
-- **TTL**: Sessions expire after 10 minutes (`_MAX_AGE = 600`)
+- **TTL**: Sessions expire 60 seconds after their own `timeout` (default 300s), so a longer `timeout` is honored
 - **Supersession**: New questions for the same context cancel previous pending ones
 - **Asyncio.Event**: The tool blocks on an `asyncio.Event` that is set when the user submits or cancels
 
