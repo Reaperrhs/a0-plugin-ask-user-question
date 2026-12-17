@@ -14,7 +14,8 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 
-# Default per-session timeout (seconds). Matches the tool's documented 24h wait.
+# Fallback timeout (seconds) for sessions created without one. The tool always
+# passes its own `timeout` (default 300s), so this is rarely used.
 _DEFAULT_TIMEOUT = 86400.0
 
 # Extra margin (seconds) added to a session's own timeout before cleanup evicts it,
