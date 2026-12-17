@@ -24,6 +24,12 @@ class AskUserQuestion(Tool):
         questions_raw = self.args.get('questions', [])
         timeout = int(self.args.get('timeout', 300))
 
+        if timeout <= 0:
+            return Response(
+                message='Error: timeout must be a positive number of seconds.',
+                break_loop=False,
+            )
+
         if not questions_raw or not isinstance(questions_raw, list):
             return Response(
                 message='Error: questions must be a non-empty array.',
@@ -105,7 +111,7 @@ class AskUserQuestion(Tool):
                 break_loop=False,
             )
 
-        session = create_session(context_id, questions_raw)
+        session = create_session(context_id, questions_raw, timeout=timeout)
 
         question_count = len(questions_raw)
         summary = questions_raw[0].get('question', '')
